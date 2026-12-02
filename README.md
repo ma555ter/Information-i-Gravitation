@@ -30,3 +30,5 @@ gcc -O2 -std=c11 core/run_mobius_bench.c core/mobius_cell.o -o core/run_mobius_b
 
 ---
 **[Launch Interactive M504 Web Explorer](https://ma555ter.github.io/Information-i-Gravitation/)**
+
+- [**Homo-Sapiens**](https://github.com) — **Bio-Cognitive & Chronobiological Observer Contour (`!i`)** (504h = 21d×24h cycle, 72 bpm Ω-resets & 24-vertebrae catenary arch)
