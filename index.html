@@ -16,6 +16,7 @@
       --gold: #d29922;
       --green: #3fb950;
       --bio: #bc8cff;
+      --qft: #39d353;
     }
     * { box-sizing: border-box; }
     body {
@@ -26,7 +27,7 @@
       line-height: 1.45;
     }
     header {
-      padding: 18px 24px;
+      padding: 16px 24px;
       border-bottom: 1px solid var(--border);
       display: flex;
       flex-wrap: wrap;
@@ -35,39 +36,33 @@
       gap: 12px;
       background: #0f131b;
     }
-    header h1 {
-      margin: 0;
-      font-size: 1.2rem;
-      letter-spacing: 0.5px;
-    }
+    header h1 { margin: 0; font-size: 1.18rem; letter-spacing: 0.5px; }
     header h1 span.op { color: var(--gold); font-weight: 800; }
     .nav-links a {
       color: var(--info);
       text-decoration: none;
-      margin-left: 14px;
-      font-size: 0.84rem;
+      margin-left: 12px;
+      font-size: 0.82rem;
     }
     .nav-links a:hover { text-decoration: underline; }
     .container {
-      max-width: 1340px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 20px;
+      padding: 18px;
       display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 20px;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 18px;
     }
-    @media (max-width: 960px) {
-      .container { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 960px) { .container { grid-template-columns: 1fr; } }
     .card {
       background: var(--panel);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 18px;
+      padding: 16px;
     }
     .card h2 {
-      margin: 0 0 12px 0;
-      font-size: 0.92rem;
+      margin: 0 0 10px 0;
+      font-size: 0.9rem;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       color: var(--gold);
@@ -97,7 +92,7 @@
     .legend {
       display: flex;
       gap: 14px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: var(--muted);
       margin-top: 10px;
       flex-wrap: wrap;
@@ -110,12 +105,7 @@
       vertical-align: middle;
       border-radius: 2px;
     }
-    .controls {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
     button {
       background: #1f2937;
       color: var(--text);
@@ -124,66 +114,52 @@
       border-radius: 6px;
       cursor: pointer;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
     }
     button:hover { background: #2d3748; border-color: var(--info); }
     button.primary { background: #1d4ed8; border-color: #3b82f6; }
     button.primary:hover { background: #2563eb; }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-    th, td {
-      padding: 6px 8px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.8rem; }
+    th, td { padding: 5px 7px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--muted); font-weight: 600; }
     .val-info { color: var(--info); font-weight: bold; }
     .val-grav { color: var(--grav); font-weight: bold; }
     .val-gold { color: var(--gold); font-weight: bold; }
     .val-bio { color: var(--bio); font-weight: bold; }
+    .val-qft { color: var(--qft); font-weight: bold; }
     .hex-dump {
       background: #090c10;
       border: 1px solid var(--border);
-      padding: 9px;
+      padding: 8px;
       border-radius: 6px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: #7ee787;
-      margin-top: 10px;
+      margin-top: 9px;
       word-break: break-all;
     }
-    .bridge-box {
-      margin-top: 12px;
-      padding: 11px;
-      background: #0f141d;
-      border-left: 3px solid var(--gold);
+    .proj-box {
+      margin-top: 9px;
+      padding: 10px;
       border-radius: 4px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
-    .bio-box {
-      margin-top: 10px;
-      padding: 11px;
-      background: #141122;
-      border-left: 3px solid var(--bio);
-      border-radius: 4px;
-      font-size: 0.82rem;
-    }
+    .bridge-box { background: #0f141d; border-left: 3px solid var(--gold); }
+    .bio-box { background: #141122; border-left: 3px solid var(--bio); }
+    .qft-box { background: #0e1a14; border-left: 3px solid var(--qft); }
   </style>
 </head>
 <body>
   <header>
-    <h1>Information <span class="op">!i</span> Gravitation — M504 Unified Manifold</h1>
+    <h1>Information <span class="op">!i</span> Gravitation — M504 Pentad Explorer</h1>
     <div class="nav-links" id="navLinks"></div>
   </header>
 
   <div class="container">
     <div class="card">
       <h2>
-        <span>504 Möbius Cells (21 Days × 24 Hours / 252 L1 Lines)</span>
-        <span id="closedCounter" style="color: var(--green); font-size: 0.8rem;">Closed: 0 / 504</span>
+        <span>504 Möbius Cells (21 × 24 Matrix / 252 L1 Cache Lines)</span>
+        <span id="closedCounter" style="color: var(--green); font-size: 0.78rem;">Closed: 0 / 504</span>
       </h2>
       <div class="controls">
         <button class="primary" onclick="stepSelected()">▶ step_cell (Selected)</button>
@@ -193,8 +169,8 @@
       </div>
       <div id="grid504" class="grid-504"></div>
       <div class="legend">
-        <span><i style="background: rgba(88,166,255,0.65);"></i>direction=0 (unpack / Wake / k21)</span>
-        <span><i style="background: rgba(255,123,114,0.65);"></i>direction=1 (archive / Sleep / k24)</span>
+        <span><i style="background: rgba(88,166,255,0.65);"></i>unpack (Boson +1 / Wake / k21)</span>
+        <span><i style="background: rgba(255,123,114,0.65);"></i>archive (Fermion -1 / Sleep / k24)</span>
         <span><i style="border: 1.5px solid var(--gold);"></i>Ω = 0/0 Reset (72/cyc)</span>
         <span><i style="background: rgba(63,185,80,0.8);"></i>closed = 1</span>
       </div>
@@ -203,19 +179,20 @@
     <div class="card">
       <h2>
         <span>32-Byte Cell Inspector: <span id="cellTitle" style="color:#fff;">cell_i[0]</span></span>
-        <span id="cacheLineBadge" style="color: var(--muted); font-size: 0.78rem;">L1 Cache Line #0</span>
+        <span id="cacheLineBadge" style="color: var(--muted); font-size: 0.76rem;">L1 Cache Line #0</span>
       </h2>
 
       <table>
         <thead>
-          <tr><th>Offset</th><th>Field (NASM)</th><th>Value</th><th>Physical / Cognitive Meaning</th></tr>
+          <tr><th>Offset</th><th>Field (NASM)</th><th>Value</th><th>Unified Architecture Meaning</th></tr>
         </thead>
         <tbody id="inspectorBody"></tbody>
       </table>
 
       <div class="hex-dump" id="hexDump"></div>
-      <div class="bridge-box" id="dualityBridge"></div>
-      <div class="bio-box" id="homoSapiensBox"></div>
+      <div class="proj-box bridge-box" id="dualityBridge"></div>
+      <div class="proj-box bio-box" id="homoSapiensBox"></div>
+      <div class="proj-box qft-box" id="quantumFieldBox"></div>
     </div>
   </div>
 
@@ -226,7 +203,8 @@
       <a href="${GH_BASE}/Information-i-Gravitation" target="_blank">DB Repo</a>
       <a href="${GH_BASE}/Da-Vinchi-Gaudi" target="_blank">Da-Vinchi-Gaudi</a>
       <a href="${GH_BASE}/Gaudi-Vortex-Thermodynamics" target="_blank">Vortex-Thermo</a>
-      <a href="${GH_BASE}/Homo-Sapiens" target="_blank" style="color:var(--bio);font-weight:bold;">Homo-Sapiens</a>
+      <a href="${GH_BASE}/Homo-Sapiens" target="_blank" style="color:var(--bio);">Homo-Sapiens</a>
+      <a href="${GH_BASE}/Quantum-Field" target="_blank" style="color:var(--qft);font-weight:bold;">Quantum-Field</a>
     `;
 
     const FANO_TRIADS = [
@@ -246,6 +224,12 @@
       "T5 (Thoracic #5)", "T6 (Thoracic #6)", "T7 (Thoracic #7)", "T8 (Thoracic #8)",
       "T9 (Thoracic #9)", "T10 (Thoracic #10)", "T11 (Thoracic #11)", "T12 (Thoracic #12 — Arch Apex)",
       "L1 (Lumbar #1)", "L2 (Lumbar #2)", "L3 (Lumbar #3)", "L4 (Lumbar #4)", "L5 (Lumbar #5 — 12° Pelvic Tilt)"
+    ];
+
+    const TRIALITY_REPS = [
+      "8_v (Vector Octonion Representation — Gen I)",
+      "8_s (Left Spinor Representation — Gen II)",
+      "8_c (Right Conjugate Spinor — Gen III)"
     ];
 
     let cells = [];
@@ -302,15 +286,15 @@
       let closedCnt = 0;
 
       cells.forEach((c) => {
-        if (c.closed) closedCnt++;
-        const day = Math.floor(c.id / 24) + 1;
-        const hour = c.id % 24;
-        const div = document.createElement("div");
-        div.className = "cell-box " + (c.direction === 0 ? "dir-unpack" : "dir-archive");
-        if (c.isOmega) div.classList.add("omega-cell");
+if (c.closed) closedCnt++;
+const day = Math.floor(c.id / 24) + 1;
+const hour = c.id % 24;
+const div = document.createElement("div");
+div.className = "cell-box " + (c.direction === 0 ? "dir-unpack" : "dir-archive");
+if (c.isOmega) div.classList.add("omega-cell");
 if (c.closed) div.classList.add("closed-cell");
 if (c.id === selectedId) div.classList.add("selected");
-div.title = Hour ${c.id} (Day ${day}/21, ${hour}:00) | phase=${c.phase} | ${hour < 16 ? 'Wake' : 'Sleep'};
+div.title = cell[${c.id}] | Day ${day}/21 ${hour}:00 | ${c.direction === 0 ? 'Boson/Wake' : 'Fermion/Sleep'};
 div.onclick = () => {
 selectedId = c.id;
 renderGrid();
@@ -327,10 +311,10 @@ document.getElementById("cacheLineBadge").textContent =
 L1 Cache Line #${Math.floor(c.id / 2)} (${c.id % 2 === 0 ? 'Lower 32B' : 'Upper 32B'});
 const parity = c.phase & 1;
 const rows = [
-["+0", "phase", c.phase, Z₇ orbit=${c.phase % 7}, parity (ecx)=${parity}],
+["+0", "phase", c.phase, Z₇ charge=${c.phase % 7}, parity (ecx)=${parity}],
 ["+4", "mod_4", c.mod_4, Quadrant mod 4 (${c.entropy_arrow === 0 ? '+phase' : '-phase'})],
-["+8", "direction", ${c.direction} (${c.direction === 0 ? 'unpack' : 'archive'}), c.direction === 0 ? "Wake / Sensory unpack / Cold k21" : "Sleep / Memory archive / Hot k24"],
-["+12", "entropy_arrow", ${c.entropy_arrow} (${c.entropy_arrow === 0 ? 'forward' : 'backward'}), c.entropy_arrow === 0 ? "Clausius dS > 0" : "Onsager T < 0 / Synaptic consolidation"],
+["+8", "direction", ${c.direction} (${c.direction === 0 ? 'unpack' : 'archive'}), c.direction === 0 ? "Boson (+1) / Wake / Cold k21" : "Fermion (-1) / Sleep / Hot k24"],
+["+12", "entropy_arrow", ${c.entropy_arrow} (${c.entropy_arrow === 0 ? 'forward' : 'backward'}), c.entropy_arrow === 0 ? "Clausius dS > 0" : "Onsager T < 0 / Möbius spin flip"],
 ["+16", "next_unpack", cell[${c.next_unpack}], "Selected when parity (ecx) == 0"],
 ["+20", "next_archive", cell[${c.next_archive}], "Selected when parity (ecx) == 1 (3:1 map)"],
 ["+24", "turns_to_close", c.turns_to_close, "Remaining ticks to Ω = 0/0 reset"],
@@ -344,18 +328,26 @@ toHex32LE(c.phase), toHex32LE(c.mod_4), toHex32LE(c.direction), toHex32LE(c.entr
 toHex32LE(c.next_unpack), toHex32LE(c.next_archive), toHex32LE(c.turns_to_close), toHex32LE(c.closed)
 ].join(" | ");
 document.getElementById("hexDump").innerHTML = <strong>32-Byte Memory Dump (Little-Endian):</strong> ${hexStr};
+// 1. Physics & Algebra Projection
 const ringDeg = (c.id * (360 / 504)).toFixed(3);
 const satDeg = (((c.id * 3) % 504) * (360 / 504)).toFixed(3);
 const triad = FANO_TRIADS[c.id % 7];
-document.getElementById("dualityBridge").innerHTML = <strong style="color:var(--gold);">!i Physics & Algebra Projection (Da-Vinchi-Gaudi & Vortex-Thermo):</strong><br> • <b>Octonion / Fano Triad:</b> ${triad} (mask <code>0x16</code>)<br> • <b>Spherical Gear (504:168):</b> Ring = <span class="val-grav">${ringDeg}°</span> | Satellite = <span class="val-grav">${satDeg}°</span> (12° arch tilt)<br> • <b>Vortex Thermodynamics:</b> ${c.direction === 0 ? 'Cold Core k21 (-13.1°C)' : 'Hot Peripheral Shell k24 (+49.0°C)'};
-// Homo-Sapiens Projection (504h = 21 days x 24 hours, 72 bpm, 24 vertebrae)
+document.getElementById("dualityBridge").innerHTML = <strong style="color:var(--gold);">!i Mechanics & Thermodynamics (Da-Vinchi-Gaudi & Vortex-Thermo):</strong><br> • <b>Octonion / Fano Triad:</b> ${triad} (mask <code>0x16</code>)<br> • <b>Spherical Gear (504:168):</b> Ring = <span class="val-grav">${ringDeg}°</span> | Satellite = <span class="val-grav">${satDeg}°</span> (12° arch tilt)<br> • <b>Vortex Thermodynamics:</b> ${c.direction === 0 ? 'Cold Core k21 (-13.1°C)' : 'Hot Peripheral Shell k24 (+49.0°C)'};
+// 2. Homo-Sapiens Projection
 const dayOf21 = Math.floor(c.id / 24) + 1;
 const weekOf3 = Math.floor((dayOf21 - 1) / 7) + 1;
 const hourOf24 = c.id % 24;
-const isSleep = hourOf24 >= 16; // 16h Wake (unpack) / 8h Sleep (archive) = 2:1
-const cumulativeHeartbeats = (c.id + 1) * 4320; // 72 bpm * 60 min = 4320 Omega resets/hour
+const isSleep = hourOf24 >= 16;
+const cumulativeHeartbeats = (c.id + 1) * 4320;
 const vertebra = VERTEBRAE_24[hourOf24];
-document.getElementById("homoSapiensBox").innerHTML = <strong style="color:var(--bio);">Homo-Sapiens Bio-Cognitive Observer Projection (!i):</strong><br> • <b>21-Day Macro-Cycle (M504):</b> Day <span class="val-bio">${dayOf21} / 21</span> (Week ${weekOf3}/3, Hour ${String(hourOf24).padStart(2,'0')}:00) — <b>${isSleep ? 'SLEEP (Archive / Negentropic Consolidation)' : 'WAKE (Unpack / Sensory Expansion)'}</b><br> • <b>Cardiac Ω-Resets (72 bpm):</b> 72 beats/min → <span class="val-gold">${cumulativeHeartbeats.toLocaleString()}</span> cumulative systolic resets at Hour ${c.id + 1}<br> • <b>24-Vertebrae Catenary Arch (k24):</b> <span class="val-info">${vertebra}</span> (L5-S1 shear @ 12° pelvic tilt);
+document.getElementById("homoSapiensBox").innerHTML = <strong style="color:var(--bio);">Homo-Sapiens Bio-Cognitive Observer Projection (!i):</strong><br> • <b>21-Day Macro-Cycle (M504):</b> Day <span class="val-bio">${dayOf21}/21</span> (Week ${weekOf3}/3, ${String(hourOf24).padStart(2,'0')}:00) — <b>${isSleep ? 'SLEEP (Archive)' : 'WAKE (Unpack)'}</b><br> • <b>Cardiac Ω-Resets (72 bpm):</b> <span class="val-gold">${cumulativeHeartbeats.toLocaleString()}</span> cumulative systolic resets | <b>Vertebra:</b> <span class="val-info">${vertebra}</span>;
+// 3. Quantum-Field Projection
+const trialitySector = Math.floor(c.id / 168); // 0, 1, 2 (504 = 3 x 168)
+const gaugeIndex168 = c.id % 168;
+const so7Gen = (c.id % 21) + 1;
+const spinorIdx = (c.id % 24) + 1;
+const omegaInstanton = Math.floor(c.id / 7) + 1;
+document.getElementById("quantumFieldBox").innerHTML = <strong style="color:var(--qft);">Quantum-Field Lattice & Spin(8) Triality Projection (!i):</strong><br> • <b>Spin(8) Triality Sector:</b> <span class="val-qft">${TRIALITY_REPS[trialitySector]}</span> (PSL(2,7) state #${gaugeIndex168}/168)<br> • <b>Spin-Statistics (64B L1 Doublet):</b> <b>${c.direction === 0 ? 'BOSON (+1 Symmetric / Unpack)' : 'FERMION (-1 Antisymmetric / Archive)'}</b> | so(7) Gen #${so7Gen}/21, Spinor #${spinorIdx}/24<br> • <b>Carlstrom Renormalization:</b> Instanton Reset <span class="val-gold">#${omegaInstanton} / 72</span> (0/0 = Ω UV-finite S-matrix);
 }
 function stepSelected() {
 executeStepCell(cells[selectedId]);
