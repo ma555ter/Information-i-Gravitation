@@ -1,0 +1,33 @@
+{
+  "title": "Information !i Gravitation: Unified M504 Relational Manifold & Euler Kernel Group Ecosystem",
+  "upload_type": "software",
+  "description": "Unified relational SQLite manifold, branchless 32-byte x86-64 Mobius cell engine (cell !i), interactive M504 web explorer, and LaTeX/PDF preprint integrating all 19 repositories of the Euler Kernel Group on shared dynamical invariants (7 : 21 : 24 : 72 : 168 : 504).",
+  "creators": [
+    {
+      "name": "Loginov, Sergey",
+      "affiliation": "Euler Kernel Group",
+      "orcid": "0009-0004-1837-2053"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Euler Kernel Group",
+    "Information !i Gravitation",
+    "Octonion Algebra",
+    "Fano Plane",
+    "Carlstrom Wheel Algebra",
+    "Branchless Assembly",
+    "Mobius Strip",
+    "Spherical Gearing",
+    "Ranque-Hilsch Vortex Tube",
+    "Spin(8) Triality",
+    "Chronobiology M504"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24723558",
+      "relation": "isSupplementTo",
+      "scheme": "doi"
+    }
+  ]
+}
