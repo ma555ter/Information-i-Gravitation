@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Information !i Gravitation — M504 Möbius Cell Explorer</title>
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --panel: #131822;
+      --border: #263042;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --info: #58a6ff;
+      --grav: #ff7b72;
+      --gold: #d29922;
+      --green: #3fb950;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #0f131b;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+    }
+    header h1 span.op { color: var(--gold); font-weight: 800; }
+    .nav-links a {
+      color: var(--info);
+      text-decoration: none;
+      margin-left: 16px;
+      font-size: 0.85rem;
+    }
+    .nav-links a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+    }
+    @media (max-width: 960px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .grid-504 {
+      display: grid;
+      grid-template-columns: repeat(24, 1fr);
+      gap: 3px;
+      margin-top: 10px;
+    }
+    .cell-box {
+      aspect-ratio: 1;
+      border-radius: 2px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.08s;
+    }
+    .cell-box:hover { transform: scale(1.35); z-index: 2; border-color: #fff; }
+    .cell-box.selected { border: 2px solid #fff; transform: scale(1.3); z-index: 3; }
+    .dir-unpack { background: rgba(88, 166, 255, 0.55); }
+    .dir-archive { background: rgba(255, 123, 114, 0.55); }
+    .omega-cell { box-shadow: inset 0 0 0 1.5px var(--gold); }
+    .closed-cell { background: rgba(63, 185, 80, 0.75) !important; }
+    .legend {
+      display: flex;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .legend span i {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-right: 5px;
+      vertical-align: middle;
+      border-radius: 2px;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    button {
+      background: #1f2937;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    button:hover { background: #2d3748; border-color: var(--info); }
+    button.primary { background: #1d4ed8; border-color: #3b82f6; }
+    button.primary:hover { background: #2563eb; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+    }
+    th, td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; }
+    .val-info { color: var(--info); font-weight: bold; }
+    .val-grav { color: var(--grav); font-weight: bold; }
+    .val-gold { color: var(--gold); font-weight: bold; }
+    .hex-dump {
+      background: #090c10;
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: #7ee787;
+      margin-top: 12px;
+      word-break: break-all;
+    }
+    .bridge-box {
+      margin-top: 14px;
+      padding: 12px;
+      background: #0f141d;
+      border-left: 3px solid var(--gold);
+      border-radius: 4px;
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Information <span class="op">!i</span> Gravitation — M504 Unified Manifold</h1>
+    <div class="nav-links">
+      <a href="https://github.com" target="_blank">DB Repo</a>
+      <a href="https://github.com" target="_blank">Da-Vinchi-Gaudi</a>
+      <a href="https://github.com" target="_blank">Vortex-Thermodynamics</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <!-- Left: 504 Cells Manifold -->
+    <div class="card">
+      <h2>
+        <span>504 Möbius Cells (21 × 24 Matrix / 252 L1 Lines)</span>
+        <span id="closedCounter" style="color: var(--green); font-size: 0.82rem;">Closed: 0 / 504</span>
+      </h2>
+      <div class="controls">
+        <button class="primary" onclick="stepSelected()">▶ step_cell (Selected)</button>
+        <button onclick="stepOrbitZ7()">⟳ Run Z₇ Orbit (7 steps)</button>
+        <button onclick="stepAll504()">⚡ Step All 504 Cells</button>
+        <button onclick="resetAll()">↺ Reset M504</button>
+      </div>
+      <div id="grid504" class="grid-504"></div>
+      <div class="legend">
+        <span><i style="background: rgba(88,166,255,0.65);"></i>direction=0 (unpack / cold k21)</span>
+        <span><i style="background: rgba(255,123,114,0.65);"></i>direction=1 (archive / hot k24)</span>
+        <span><i style="border: 1.5px solid var(--gold);"></i>Ω = 0/0 Reset (72/cyc)</span>
+        <span><i style="background: rgba(63,185,80,0.8);"></i>closed = 1</span>
+      </div>
+    </div>
+
+    <!-- Right: 32-Byte Cell Register Inspector & Gravitation Duality -->
+    <div class="card">
+      <h2>
+        <span>32-Byte Cell Inspector: <span id="cellTitle" style="color:#fff;">cell_i[0]</span></span>
+        <span id="cacheLineBadge" style="color: var(--muted); font-size: 0.8rem;">L1 Cache Line #0</span>
+      </h2>
+
+      <table>
+        <thead>
+          <tr><th>Offset</th><th>Field (NASM)</th><th>Value</th><th>Physical / Algebraic Meaning</th></tr>
+        </thead>
+        <tbody id="inspectorBody"></tbody>
+      </table>
+
+      <div class="hex-dump" id="hexDump"></div>
+
+      <div class="bridge-box" id="dualityBridge"></div>
+    </div>
+  </div>
+
+  <script>
+    const FANO_TRIADS = [
+      "(1, 2, 4) — Inscribed Circle",
+      "(2, 3, 5) — Median 1",
+      "(3, 4, 6) — Median 2",
+      "(4, 5, 0) — Median 3",
+      "(5, 6, 1) — Triangle Side 1",
+      "(6, 0, 2) — Triangle Side 2",
+      "(0, 1, 3) — Triangle Side 3"
+    ];
+
+    let cells = [];
+    let selectedId = 0;
+
+    function initCells() {
+      cells = [];
+      for (let t = 0; t < 504; t++) {
+        const z7 = t % 7;
+        const phase = z7 + 1;
+        cells.push({
+          id: t,
+          phase: phase,
+          mod_4: phase & 3,
+          direction: t & 1,
+          entropy_arrow: Math.floor(t / 7) & 1,
+          next_unpack: (t + 1) % 504,
+          next_archive: (t * 3) % 504,
+          turns_to_close: 7 - z7,
+          closed: 0,
+          isOmega: (z7 === 0 && t > 0)
+        });
+      }
+    }
+
+    // Exact JS mirror of core/mobius_cell.asm (branchless step_cell)
+    function executeStepCell(c) {
+      if (c.closed === 1) return 1;
+      const parity = c.phase & 1; // ecx = phase & 1
+      const newPhase = (parity === 0) ? c.next_unpack : c.next_archive; // [rdi + rcx*4 + 16]
+      c.phase = newPhase;
+      c.mod_4 = (c.entropy_arrow === 0) ? (newPhase & 3) : ((-newPhase) & 3);
+      c.entropy_arrow ^= parity; // xor [rdi+12], ecx
+      c.direction = parity ^ 1;  // xor edx, 1
+      c.turns_to_close -= 1;
+      if (c.turns_to_close <= 0) {
+        c.turns_to_close = 0;
+        c.closed = 1;
+        return 1;
+      }
+      return 0;
+    }
+
+    function toHex32LE(num) {
+      const b0 = (num & 0xff).toString(16).padStart(2, '0');
+      const b1 = ((num >> 8) & 0xff).toString(16).padStart(2, '0');
+      const b2 = ((num >> 16) & 0xff).toString(16).padStart(2, '0');
+      const b3 = ((num >> 24) & 0xff).toString(16).padStart(2, '0');
+      return `${b0} ${b1} ${b2} ${b3}`;
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("grid504");
+      grid.innerHTML = "";
+      let closedCnt = 0;
+
+      cells.forEach((c) => {
+        if (c.closed) closedCnt++;
+        const div = document.createElement("div");
+        div.className = "cell-box " + (c.direction === 0 ? "dir-unpack" : "dir-archive");
+        if (c.isOmega) div.classList.add("omega-cell");
+        if (c.closed) div.classList.add("closed-cell");
+        if (c.id === selectedId) div.classList.add("selected");
+        div.title = `cell[${c.id}] | phase=${c.phase} | dir=${c.direction === 0 ? 'unpack' : 'archive'} | TTL=${c.turns_to_close}`;
+        div.onclick = () => {
+          selectedId = c.id;
+          renderGrid();
+          renderInspector();
+        };
+        grid.appendChild(div);
+      });
+
+      document.getElementById("closedCounter").textContent = `Closed: ${closedCnt} / 504`;
+    }
+
+    function renderInspector() {
+      const c = cells[selectedId];
+      document.getElementById("cellTitle").textContent = `cell_i[${c.id}]`;
+      document.getElementById("cacheLineBadge").textContent =
+        `L1 Cache Line #${Math.floor(c.id / 2)} (${c.id % 2 === 0 ? 'Lower 32B' : 'Upper 32B'})`;
+
+      const parity = c.phase & 1;
+      const rows = [
+        ["+0", "phase", c.phase, `Z₇ orbit index=${c.phase % 7}, parity (ecx)=${parity}`],
+        ["+4", "mod_4", c.mod_4, `Quaternion quadrant mod 4 (${c.entropy_arrow === 0 ? '+phase' : '-phase'})`],
+["+8", "direction", ${c.direction} (${c.direction === 0 ? 'unpack' : 'archive'}), c.direction === 0 ? "Information expansion / Cold core k21" : "Gravitational archive / Hot shell k24"],
+["+12", "entropy_arrow", ${c.entropy_arrow} (${c.entropy_arrow === 0 ? 'forward' : 'backward'}), c.entropy_arrow === 0 ? "Clausius dS > 0" : "Onsager T < 0 coherent condensation"],
+["+16", "next_unpack", cell[${c.next_unpack}], "Selected when parity (ecx) == 0"],
+["+20", "next_archive", cell[${c.next_archive}], "Selected when parity (ecx) == 1 (3:1 map)"],
+["+24", "turns_to_close", c.turns_to_close, "Remaining ticks to Carlstrom Ω = 0/0 reset"],
+["+28", "closed", c.closed, c.closed ? "Cycle closed (ret eax=1)" : "Active (ret eax=0)"]
+];
+const tbody = document.getElementById("inspectorBody");
+tbody.innerHTML = rows.map(r => `
+${r}
+${r}${r}${r}`).join("");
+const hexStr = [
+toHex32LE(c.phase), toHex32LE(c.mod_4), toHex32LE(c.direction), toHex32LE(c.entropy_arrow),
+toHex32LE(c.next_unpack), toHex32LE(c.next_archive), toHex32LE(c.turns_to_close), toHex32LE(c.closed)
+].join(" | ");
+document.getElementById("hexDump").innerHTML = <strong>32-Byte Memory Dump (Little-Endian):</strong><br>${hexStr};
+const ringDeg = (c.id * (360 / 504)).toFixed(3);
+const satDeg = (((c.id * 3) % 504) * (360 / 504)).toFixed(3);
+const triad = FANO_TRIADS[c.id % 7];
+document.getElementById("dualityBridge").innerHTML = <strong style="color:var(--gold);">!i Duality Projection (Information ↔ Gravitation):</strong><br> • <b>Octonion / Fano Triad:</b> ${triad} (mask <code>0x16</code>)<br> • <b>Spherical Gear (504:168):</b> Ring = <span class="val-grav">${ringDeg}°</span> | Satellite = <span class="val-grav">${satDeg}°</span> (12° arch tilt)<br> • <b>Vortex Thermodynamics:</b> ${c.direction === 0 ? 'Cold Core k21 (-13.1°C)' : 'Hot Peripheral Shell k24 (+49.0°C)'};
+}
+function stepSelected() {
+executeStepCell(cells[selectedId]);
+renderGrid();
+renderInspector();
+}
+function stepOrbitZ7() {
+for (let i = 0; i < 7; i++) executeStepCell(cells[selectedId]);
+renderGrid();
+renderInspector();
+}
+function stepAll504() {
+cells.forEach(c => executeStepCell(c));
+renderGrid();
+renderInspector();
+}
+function resetAll() {
+initCells();
+renderGrid();
+renderInspector();
+}
+initCells();
+renderGrid();
+renderInspector();
+
+
+
