@@ -1,0 +1,22 @@
+name: Build Unified M504 Preprint PDF
+on:
+push:
+paths:
+- 'paper/**'
+- '.github/workflows/build_preprint_pdf.yml'
+workflow_dispatch:
+jobs:
+compile-latex:
+runs-on: ubuntu-latest
+steps:
+- uses: actions/checkout@v4
+- name: Compile LaTeX Preprint to PDF
+uses: xu-cheng/latex-action@v3
+with:
+root_file: paper/m504_unified_preprint.tex
+working_directory: .
+- name: Upload Compiled PDF Artifact
+uses: actions/upload-artifact@v4
+with:
+name: Information-i-Gravitation-M504-Preprint-PDF
+path: paper/m504_unified_preprint.pdf

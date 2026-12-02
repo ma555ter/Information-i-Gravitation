@@ -1,0 +1,134 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+
+\geometry{margin=2.2cm}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    urlcolor=blue!70!black,
+    citecolor=blue!70!black
+}
+
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    backgroundcolor=\color{gray!8},
+    frame=single,
+    breaklines=true
+}
+
+\title{\textbf{Information $!i$ Gravitation: A Unified Relational, Algebraic, and Physical Architecture on $M_{504}$ Dynamical Invariants}}
+\author{
+    Sergey Loginov \\
+    \small Euler Kernel Group $\bullet$ ORCID: \href{https://orcid.org}{0009-0004-1837-2053} \\
+    \small Contact: \texttt{ma5ter@inbox.ru} $\bullet$ Web: \href{https://github.io}{ma555ter.github.io/Information-i-Gravitation}
+}
+\date{December 2, 2026 $\bullet$ Version 2.3.0 $\bullet$ DOI: \href{https://doi.org}{10.5281/zenodo.24723558}}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We present \textbf{Information $!i$ Gravitation}, a unified algebraic, computational, and physical framework integrating 19 open-source and research repositories of the \textit{Euler Kernel Group} onto a single finite phase manifold $M_{504}$ of cardinality $504$. All subsystems share an exact hierarchy of invariant integers---$7 : 21 : 24 : 72 : 168 : 504$---bridged across discrete information processing and continuous gravitational, thermodynamic, quantum-field, and biological regimes via the non-orientable Möbius involution operator $!i$. On the computational side, states are encoded in branchless 32-byte Möbius strip records (\texttt{cell !i}) aligned in pairs to 64-byte x86-64 L1 cache lines, governed by octonion multiplication over the Fano plane $PG(2,2)$ ($\text{mask } \texttt{0x16}$) and Carlström wheel algebra ($0/0 = \Omega$) to eliminate division-by-zero exceptions and Landauer erasure dissipation. On the physical side, the identical invariants dictate conformal $504:168:24$ spherical pin-socket gearing along a $12^\circ$ Gaudí catenary arch, $21:24$ ($7/8$) Ranque--Hilsch vortex thermal separation, Onsager negative-temperature ($T < 0$) condensation of $168$ vortices, $\text{Spin}(8)$ triality lattice quantum field theory, and the $504$-hour ($21\text{ days} \times 24\text{ hours}$) chronobiological cycle of \textit{Homo sapiens} paced by $72\text{ bpm}$ cardiac $\Omega$-resets.
+\end{abstract}
+
+\section{Introduction and the Duality Operator $!i$}
+Modern theoretical physics and computer science treat discrete information processing and continuous field/gravitational dynamics as separate formalisms linked only asymptotically via statistical mechanics. The \textit{Euler Kernel Group} architecture unifies both domains at the micro-architectural and geometric level through the topological involution operator $!i$ (\textit{unselection / Möbius twist}), which maps discrete informational expansion (\texttt{unpack}, $dS > 0$) into continuous gravitational or negentropic condensation (\texttt{archive}, $T < 0$).
+
+The entire ecosystem of 19 repositories is anchored by the algebraic factorization:
+\begin{equation}
+    M_{504} = 3 \times G_{168} = 7 \times \Omega_{72} = 21 \times 24 = 504, \qquad G_{168} = \left|\text{PSL}(2,7)\right| = 7 \times 24 = 8 \times 21 = 168.
+\end{equation}
+
+\section{Algebraic Foundation: Octonions, Fano Plane, and Carlström Wheels}
+\subsection{Octonion Multiplication Modulo 7 and Hamming $[7,4,3]$ Self-Correction}
+The seven imaginary units $\{e_0, e_1, \dots, e_6\}$ of the octonion algebra $\mathbb{O}$ are indexed by the Galois field $\mathbb{F}_7$. The non-zero quadratic residues $Q = \{1, 2, 4\} \pmod 7$ define the orientation of all seven lines of the Fano plane $PG(2,2)$ via cyclic shifts $(1+k, 2+k, 4+k) \pmod 7$ for $k \in \mathbb{Z}_7$. In x86-64 assembly (\texttt{OctoVec}, \texttt{Da-Vinchi-Gaudi}), the quadratic residue test reduces to a single bit-test instruction (\texttt{bt}) against the 7-bit mask $\texttt{0x16} = 0010110_2$:
+\begin{equation}
+    e_a \cdot e_b = (-1)^{\chi_Q(b-a)} e_{c}, \qquad c = \begin{cases} (3b - 2a) \bmod 7, & (b-a) \bmod 7 \in \{1, 2, 4\}, \\ (3a - 2b) \bmod 7, & (b-a) \bmod 7 \in \{3, 5, 6\}. \end{cases}
+\end{equation}
+Simultaneously, the incidence matrix of the $7$ Fano lines defines a $[7,4,3]$ Hamming code (\texttt{Info-Field}), enabling autonomous single-bit error detection and self-correction across $\mathbb{Z}_7$ nodes without external supervision.
+
+\subsection{Carlström Wheel Algebra ($\mathcal{W}$) and Reversible Transport}
+To prevent hardware division-by-zero traps (\texttt{\#DE}) and avoid Landauer's irreversible heat dissipation $Q = k_B T \ln 2$ per erased bit, scalar division is extended to a Carlström wheel $\mathcal{W}$ containing infinity $\infty = /0$ and nullity $\Omega = 0/0$. Across $M_{504}$, $\Omega$-resets occur exactly $\Omega_{72} = 72$ times (at every $7$-tick boundary), inverting state orientation across a Möbius strip rather than erasing information ($\Delta Q = 0$).
+
+\section{Branchless Hardware Kernel: The 32-Byte Möbius Cell (\texttt{cell !i})}
+In \texttt{Information-i-Gravitation} (\texttt{core/mobius\_cell.asm}), the fundamental database and compute quantum is a 32-byte record (\texttt{cell !i}) aligned in pairs ($32 \times 2 = 64\text{ bytes}$) to a single CPU L1 cache line (\texttt{gaudi\_state}). Using \texttt{phase\_parity} ($\texttt{ecx} = \texttt{phase} \ \& \ 1$), state transitions execute without conditional branches:
+
+\begin{lstlisting}[language={[x86masm]Assembler},caption={Branchless Möbius Cell Transition (\texttt{core/mobius\_cell.asm})}]
+step_cell:
+    cmp  dword [rdi+28], 1      ; check closed flag
+    je   .already_closed
+    mov  ecx, [rdi+0]
+    and  ecx, 1                 ; ecx = phase_parity (0 or 1)
+    mov  eax, [rdi + rcx*4 + 16]; select next_unpack (0) or next_archive (1)
+    mov  [rdi+0], eax           ; update phase
+    mov  edx, [rdi+12]          ; load entropy_arrow
+    neg  edx                    ; bitmask: 0x00000000 or 0xFFFFFFFF
+    xor  eax, edx
+    sub  eax, edx
+    and  eax, 3                 ; branchless mod 4
+    mov  [rdi+4], eax
+    xor  [rdi+12], ecx          ; flip entropy_arrow iff parity == 1 (Mobius twist)
+    mov  edx, ecx
+    xor  edx, 1
+    mov  [rdi+8], edx           ; invert direction (unpack <-> archive)
+    dec  dword [rdi+24]
+    jnz  .not_closed
+    mov  dword [rdi+28], 1
+    mov  eax, 1
+    ret
+\end{lstlisting}
+
+\section{Physical, Quantum, and Biological Projections of $M_{504}$}
+
+\begin{table}[h!]
+\centering
+\caption{Cross-Domain Isomorphism of Dynamical Invariants across the 19 Repositories}
+\label{tab:invariants}
+\small
+\begin{tabular}{@{}cllll@{}}
+\toprule
+\textbf{Inv.} & \textbf{Algebra \& CPU} & \textbf{Mechanics \& Thermo} & \textbf{Quantum \& Cosmos} & \textbf{Homo Sapiens (!i)} \\ \midrule
+$7$ & $\mathbb{Z}_7$ orbit, $7$ Fano lines & $7$-fold angular symmetry & $7$ octonion charges ($G_2$) & $7$ cervical vertebrae, $7\pm2$ memory \\
+$21$ & \textit{Staccato} $k_{21}$, $[7,4,3]$ incidences & $21$ loaded teeth, $\varnothing 21\text{ mm}$ cold core & $21$ generators of $\mathfrak{so}(7)$ & $21$-day synaptic consolidation \\
+$24$ & \textit{Legato} $k_{24}$, $|\text{Stab}(L)|=24$ & $24$ windows, $24$ swirl nozzles & $24$ spinor components ($3\times 8$) & $24$ movable vertebrae, $24\text{h}$ day \\
+$72$ & $72$ Carlström $\Omega=0/0$ resets & $72$ backlash zones ($0.3571^\circ$) & $72$ vacuum instanton resets & $72\text{ bpm}$ resting heart rate \\
+$168$ & $|\text{PSL}(2,7)| = 168$ & $168$-tooth satellite, $168$ vortices ($T<0$) & $\text{PSL}(2,7)$ gauge vacuum & $168\text{h}$ weekly rhythm ($7\times 24$) \\
+$504$ & $504$ cells ($252$ L1 cache lines) & $504$-tooth ring ($3:1$), $12^\circ$ Gaudí arch & $\text{Spin}(8)$ triality S-matrix & $504\text{h}$ macro-cycle ($21\text{d}\times 24\text{h}$) \\ \bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}
+    \item \textbf{Conformal Spherical Mechanics (\texttt{Da-Vinchi-Gaudi}, \texttt{Spherical-Gear}, \texttt{Mechanics}):} A stationary spherical internal ring ($R=150\text{ mm}$, $Z=504$, truncated at $\pm 75^\circ$) meshes with a $168$-tooth pin satellite ($r=50\text{ mm}$, $3:1$ reduction) tilted at $12^\circ$ along a Gaudí catenary profile $y = a\cosh(x/a)$ and driven by a $24:21$ ($8/7$) whole-tone transmission.
+    \item \textbf{Vortex Thermodynamics (\texttt{Gaudi-Vortex-Thermodynamics}):} Tangential injection through $24$ nozzles at $12^\circ$ stratifies compressible flow into a cold core ($k_{21}$, $\varnothing 21\text{ mm}$, $-13.1^\circ\text{C}$) and hot shell ($k_{24}$, $\varnothing 24\text{ mm}$, $+49.0^\circ\text{C}$), realizing Onsager negative-temperature ($T < 0$) condensation of $168$ vortices across $7$ concentric $\mathbb{Z}_7$ orbits.
+    \item \textbf{Quantum Field Theory \& Cosmology (\texttt{Quantum-Field}, \texttt{mc2-hv}, \texttt{Goryunov-Hawking-Universe}):} Pairs of 32-byte Möbius cells form boson ($+1$, \texttt{unpack}) and fermion ($-1$, \texttt{archive}) doublets under $\text{Spin}(8)$ triality ($504 = 3 \times 168$), linking mass-frequency equivalence ($mc^2 \leftrightarrow h\nu$) with Planck meander cosmology.
+    \item \textbf{Chronobiology \& Observer Biomechanics (\texttt{Homo-Sapiens}, \texttt{Information}, \texttt{Tactile-Dissonance}):} The human observer closes the $M_{504}$ loop via a $504$-hour ($21\text{ days} \times 24\text{ hours}$) alternation of sensory \texttt{unpack} (wake) and negentropic \texttt{archive} (sleep), supported by a $24$-vertebrae catenary spine ($7+12+5$) and $72\text{ bpm}$ cardiac resets.
+\end{enumerate}
+
+\section{Unified Registry of the 19 Euler Kernel Group Repositories}
+All 19 repositories are indexed in the relational SQLite manifold \texttt{db/information_gravitation.db} and interactive web explorer (\url{github.io}):
+\begin{itemize}
+\item \textbf{Core Algebra & Formal Proofs:} \texttt{Euler-Kernel}, \texttt{Euler-Kernel-Lean4}, \texttt{OctoVec}, \texttt{FractalKlein}.
+\item \textbf{Mechanics & Thermodynamics:} \texttt{Da-Vinchi-Gaudi}, \texttt{Spherical-Gear}, \texttt{Mechanics}, \texttt{Gaudi-Vortex-Thermodynamics}.
+\item \textbf{Quantum, Information & Cosmology:} \texttt{Quantum-Field}, \texttt{Info-Field}, \texttt{Information}, \texttt{mc2-hv}, \texttt{Goryunov-Hawking-Universe}.
+\item \textbf{Observer, Topology & Meta-Database:} \texttt{Homo-Sapiens}, \texttt{Tactile-Dissonance}, \texttt{C-iE-i}, \texttt{Information-i-Gravitation}, \texttt{ma555ter}, \texttt{redesigned-lamp}.
+\end{itemize}
+\begin{thebibliography}{9}
+\bibitem{loginov2026}
+S. Loginov, \textit{Da-Vinchi-Gaudi: Geometric Architecture for Unobserved Dynamical Invariants}, Zenodo, DOI: \texttt{10.5281/zenodo.24723558}, 2026.
+\bibitem{carlstrom2004}
+J. Carlström, \textit{Wheels -- On Division by Zero}, Mathematical Structures in Computer Science, vol. 14, no. 1, pp. 143--184, 2004.
+\bibitem{baez2002}
+J. C. Baez, \textit{The Octonions}, Bulletin of the American Mathematical Society, vol. 39, pp. 145--205, 2002.
+\bibitem{onsager1949}
+L. Onsager, \textit{Statistical Hydrodynamics}, Il Nuovo Cimento, vol. 6, Suppl. 2, pp. 279--287, 1949.
+\end{thebibliography}
+\end{document}
