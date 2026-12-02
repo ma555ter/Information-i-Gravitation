@@ -9,7 +9,7 @@
       "orcid": "0009-0004-1837-2053"
     }
   ],
-  "license": "MIT",
+  "license": "mit",
   "keywords": [
     "Euler Kernel Group",
     "Information !i Gravitation",
@@ -26,8 +26,7 @@
   "related_identifiers": [
     {
       "identifier": "10.5281/zenodo.24723558",
-      "relation": "isSupplementTo",
-      "scheme": "doi"
+      "relation": "isSupplementTo"
     }
   ]
 }
