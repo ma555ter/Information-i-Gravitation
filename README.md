@@ -27,3 +27,6 @@ gcc -O2 -std=c11 core/run_mobius_bench.c core/mobius_cell.o -o core/run_mobius_b
 ```
 
 *Author: Sergey Loginov (ORCID: 0009-0004-1837-2053) • MIT License*
+
+---
+**[Launch Interactive M504 Web Explorer](https://ma555ter.github.io/Information-i-Gravitation/)**
