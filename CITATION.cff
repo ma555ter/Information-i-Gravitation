@@ -1,0 +1,90 @@
+cff-version: 1.2.0
+title: "Information !i Gravitation: Unified M504 Relational Manifold & Euler Kernel Group Ecosystem"
+message: "If you use the Information !i Gravitation database, the branchless 32-byte Möbius cell engine, or any of the 19 repositories of the Euler Kernel Group ecosystem, please cite this work using these metadata."
+type: software
+authors:
+  - given-names: "Sergey"
+    family-names: "Loginov"
+    email: "ma5ter@inbox.ru"
+    orcid: "https://orcid.org"
+    affiliation: "Euler Kernel Group"
+version: "2.3.0"
+date-released: "2026-12-02"
+license: "MIT"
+url: "https://github.io"
+repository-code: "https://github.com"
+doi: "10.5281/zenodo.24723558"
+abstract: >-
+  A unified relational, algebraic, and physical architecture integrating 19 repositories
+  of the Euler Kernel Group on shared dynamical invariants (7 : 21 : 24 : 72 : 168 : 504).
+  Bridges discrete information processing (branchless x86-64/AVX2 execution, 32-byte Möbius
+  strip cells, Fano-Hamming [7,4,3] self-correction, Carlstrom wheel algebra 0/0 = Omega,
+  and Lean 4 formal proofs) with continuous gravitation, mechanics, and thermodynamics
+  (504:168:24 conformal spherical gearing, 12-degree Gaudí catenary arch, 21:24 Ranque-Hilsch
+  vortex separation, Onsager negative-temperature T<0 vortex lattices, Spin(8) triality
+  QFT, and 504-hour Homo Sapiens chronobiological observer dynamics).
+keywords:
+  - "Euler Kernel Group"
+  - "Information !i Gravitation"
+  - "Octonion Algebra"
+  - "Fano Plane"
+  - "PSL(2,7)"
+  - "Carlstrom Wheel Algebra"
+  - "Branchless Assembly"
+  - "Mobius Strip"
+  - "Spherical Gearing"
+  - "Ranque-Hilsch Vortex Tube"
+  - "Onsager Negative Temperature"
+  - "Spin(8) Triality"
+  - "Chronobiology M504"
+references:
+  - type: software
+    title: "Da-Vinchi-Gaudi: Geometric Architecture for Unobserved Dynamical Invariants"
+    authors:
+      - given-names: "Sergey"
+        family-names: "Loginov"
+        orcid: "https://orcid.org"
+    repository-code: "https://github.com"
+    doi: "10.5281/zenodo.24723558"
+  - type: software
+    title: "Gaudi-Vortex-Thermodynamics: Ranque-Hilsch Separation & Onsager T<0 Vortex Lattices"
+    authors:
+      - given-names: "Sergey"
+        family-names: "Loginov"
+        orcid: "https://orcid.org"
+    repository-code: "https://github.com"
+  - type: software
+    title: "Quantum-Field: Octonionic Fano Lattice QFT & Spin(8) Triality"
+    authors:
+      - given-names: "Sergey"
+        family-names: "Loginov"
+        orcid: "https://orcid.org"
+    repository-code: "https://github.com"
+  - type: software
+    title: "Info-Field: Topological Information Field Theory & Fano-Hamming [7,4,3] Self-Correction"
+    authors:
+      - given-names: "Sergey"
+        family-names: "Loginov"
+        orcid: "https://orcid.org"
+    repository-code: "https://github.com"
+  - type: software
+    title: "Homo-Sapiens: Bio-Cognitive & Chronobiological Observer Contour (!i) on M504 Invariants"
+    authors:
+      - given-names: "Sergey"
+        family-names: "Loginov"
+        orcid: "https://orcid.org"
+    repository-code: "https://github.com"
+  - type: software
+    title: "OctoVec: Fano-Octonion & Klein Bottle Vector Search Engine in Pure x86-64 AVX2 Assembly"
+    authors:
+      - given-names: "Sergey"
+        family-names: "Loginov"
+        orcid: "https://orcid.org"
+    repository-code: "https://github.com"
+  - type: software
+    title: "Euler-Kernel-Lean4: Formal Verification of Euler Kernel Invariants"
+    authors:
+      - given-names: "Sergey"
+        family-names: "Loginov"
+        orcid: "https://orcid.org"
+    repository-code: "https://github.com"
