@@ -1,0 +1,9 @@
+{
+  "project": "Information !i Gravitation",
+  "author": "Sergey Loginov (ORCID: 0009-0004-1837-2053)",
+  "mobius_cell_size_bytes": 32,
+  "total_cells_m504": 504,
+  "l1_cache_lines_64b": 252,
+  "binary_dump": "db/mobius_cells_504.bin",
+  "sqlite_db": "db/information_gravitation.db"
+}
