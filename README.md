@@ -33,3 +33,4 @@ gcc -O2 -std=c11 core/run_mobius_bench.c core/mobius_cell.o -o core/run_mobius_b
 
 - [**Homo-Sapiens**](https://://github.comma555ter/Homo-Sapiens) — **Bio-Cognitive & Chronobiological Observer Contour (`!i`)** (504h = 21d×24h cycle, 72 bpm Ω-resets & 24-vertebrae catenary arch)
 - [**Quantum-Field**](https://://github.comma555ter/Quantum-Field) — **Octonionic Fano Lattice QFT & Spin(8) Triality** (21 bosonic generators, 24 fermionic spinors & 72 Ω-renormalization resets)
+- [**Info-Field**](https://://github.comma555ter/Info-Field) — **Topological Information Field Theory (`Memory !i Rapidity`)** (Fano-Hamming `[7,4,3]` self-correction & reversible Landauer-Carlstrom transport)
