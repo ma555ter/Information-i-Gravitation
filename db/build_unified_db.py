@@ -45,6 +45,7 @@ repos = [
     ("mc2-hv", "half of eternity", "Public", "Theory/Code", "5. Mass-Frequency Equivalence (mc^2 !i hv)"),
     ("Goryunov-Hawking-Universe", "Spheres Music !i Planck Meander", "Public", "HTML", "6. Cosmology, Hawking Radiation & Planck Meander"),
     ("Homo-Sapiens", "in !i yan", "Public", "Python", "7. Bio-Cognitive Observer (504h, 72 bpm, 24 vertebrae)"),
+    ("Info-Field", "Memory !i Rapidity", "Public", "Python/SVG", "5. Topological Information Field & [7,4,3] Fano-Hamming"),
     ("Information", "Memory !i Rapidity", "Public", "Theory/Code", "7. Cognitive Memory vs. Processing Rapidity"),
     ("Tactile-Dissonance", "Acoustic / Tactile", "Private", "Python", "7. Acoustic & Tactile Whole-Tone Dissonance"),
     ("C-iE-i", "Mobius Chess", "Private", "HTML", "8. Topological Game Engine on Mobius Strip"),
@@ -97,6 +98,7 @@ bridges = [
     ("Quantum Frequency (h*nu)", "!i", "Gravitational Mass (m*c^2)", "Half of Eternity Equivalence", "mc2-hv / Goryunov-Hawking-Universe"),
     ("Boson (+1 / Wake 16h)", "!i", "Fermion (-1 / Sleep 8h)", "64B L1 Mobius Doublet", "Quantum-Field / Homo-Sapiens"),
     ("Fano AVX2 Vector (0x16)", "!i", "Klein Quartic PSL(2,7) (168)", "G168 Symmetry Closure", "OctoVec / FractalKlein"),
+    ("Fano-Hamming [7,4,3] Self-Correction", "!i", "Landauer-Carlstrom Zero-Dissipation (72 Omega)", "v_g / c = 21/24 = 7/8", "Info-Field / Information"),
     ("Carlstrom 0/0 = Omega (72)", "!i", "Conformal Backlash & 72 bpm Pulse", "72 Resets / M504", "Da-Vinchi-Gaudi / Homo-Sapiens"),
 ]
 cur.executemany("INSERT INTO duality_bridges (information_pole, operator_symbol, gravitation_pole, invariant_anchor, linked_repos) VALUES (?, ?, ?, ?, ?)", bridges)
